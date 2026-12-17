@@ -49,7 +49,7 @@ class LichTiem:
             vi_tri = self.ds_tiem.index(ma_tiem)
             del self.ds_tiem[vi_tri]
             self._lich_su.push(("huy", ma_tiem, vi_tri))
-            # HOAN_THIEN (Mục 4.4)
+            self._lam_lai = ArrayStack()
             return True
         return False    
 
@@ -62,7 +62,7 @@ class LichTiem:
         thao_tac = self._lich_su.pop()
         if thao_tac[0] == "dat":
             ma_tiem = thao_tac[1]
-            self.ds_tiem.remove(ma_tiem)
+            self.ds_tiem.pop()
             self._lam_lai.push(thao_tac)
             return ma_tiem
         elif thao_tac[0] == "huy":
